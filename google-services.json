@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "130495150601",
+    "firebase_url": "https://it-meet-d30f0-default-rtdb.firebaseio.com",
+    "project_id": "it-meet-d30f0",
+    "storage_bucket": "it-meet-d30f0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:130495150601:android:5bd33351ead52c132496d8",
+        "android_client_info": {
+          "package_name": "ru.itmoscow.itmeet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC5Je4DoS3Rv7xGF8D9J98opiff1OUGra4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
