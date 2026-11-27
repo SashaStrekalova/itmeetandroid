@@ -97,7 +97,7 @@ import coil.compose.AsyncImage
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-// Цветовая палитра IT.МИТ
+
 private val BgDark = Color(0xFF070D19)
 private val CardBg = Color(0xCC11192B)
 private val InputBg = Color(0xBF070D19)
@@ -112,7 +112,6 @@ private val OfflineGray = Color(0xFF64748B)
 private val DangerRed = Color(0xFFFF6B6B)
 private val BorderSubtle = Color(0x1FFFFFFF)
 
-// Модель пользователя (единая для поиска, авторизации и админки)
 class UserAccount(
     val id: Int,
     val email: String,
@@ -137,20 +136,17 @@ class UserAccount(
     var isBlocked by mutableStateOf(false)
 }
 
-// Входящий отклик (лайк, ожидающий ответа)
 data class LikeRequest(
     val id: Int,
     val fromUserId: Int,
     val toUserId: Int
 )
 
-// Сообщение в чате
 data class ChatMessage(
     val senderId: Int,
     val text: String
 )
 
-// Общий чат между двумя пользователями (только реальные сообщения от участников)
 class SharedChat(
     val id: Int,
     val user1Id: Int,
@@ -163,7 +159,6 @@ class SharedChat(
     fun peerIdFor(userId: Int): Int = if (user1Id == userId) user2Id else user1Id
 }
 
-// Жалоба для администратора
 data class UserReport(
     val id: Int,
     val reporterName: String,
@@ -186,7 +181,6 @@ class MainActivity : ComponentActivity() {
 fun ItMeetApp() {
     val scope = rememberCoroutineScope()
 
-    // Общая база всех пользователей приложения
     val users = remember {
         mutableStateListOf(
             UserAccount(
@@ -265,7 +259,6 @@ fun ItMeetApp() {
         )
     }
 
-    // Текущий авторизованный пользователь (null = экран входа)
     var currentUserId by remember { mutableStateOf<Int?>(null) }
     val currentUser = users.find { it.id == currentUserId }
 
@@ -273,23 +266,18 @@ fun ItMeetApp() {
     var activeChatId by remember { mutableStateOf<Int?>(null) }
     var showPolicyModal by remember { mutableStateOf(false) }
 
-    // Просмотренные карточки для каждого пользователя
     val viewedMap = remember { mutableStateMapOf<Int, Set<Int>>() }
 
-    // Очередь откликов (лайков)
     val likeRequests = remember {
         mutableStateListOf(
             LikeRequest(id = 1, fromUserId = 3, toUserId = 1)
         )
     }
 
-    // Общие чаты
     val chats = remember { mutableStateListOf<SharedChat>() }
 
-    // Жалобы пользователей
     val reports = remember { mutableStateListOf<UserReport>() }
 
-    // Toast уведомления
     var toastText by remember { mutableStateOf<String?>(null) }
     fun showToast(msg: String) {
         scope.launch {
@@ -566,7 +554,7 @@ fun ItMeetApp() {
             }
         }
 
-        // Всплывающее уведомление (Toast)
+    
         AnimatedVisibility(
             visible = toastText != null,
             enter = fadeIn(),
